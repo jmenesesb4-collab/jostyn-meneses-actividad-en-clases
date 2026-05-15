@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="2">
+        <thead>
+            <tr>
+                <th colspan="2">ejercicios numeros primos</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>ingrese numero :</td>
+                <td>
+                    <input type="number" id="txt-numero">
+                </td>
+            </tr>
+            <td>
+                <button id="btn-verificar">Verificar</button>
+            </td>
+            <td>
+                <input type="text" id="txt-respuesta" readonly placeholder=" Respuesta">
+            </td>
+
+        </tbody>
+        <tfoot>
+
+        </tfoot>
+    </table>
+    <script>
+        // crear referencia de los controles
+        const txt_numero = document.getElementById('txt-numero')
+        const btn_verificar = document.getElementById('btn-verificar')
+        const txt_respuesta = document.getElementById('txt-respuesta')
+
+        btn_verificar.addEventListener('click', function(e){
+           // alert('diste click')
+        const numero = parseInt (txt_numero.value)
+        const respuesta = get_es_primo(numero)
+        
+        
+
+
+        if(respuesta){
+            txt_respuesta.value= ' el numero es primo '
+        }
+        else{
+            txt_respuesta.value = ' el numero no es primo '
+        }
+        })
+
+        function get_es_primo (numero){
+            for(let i = 2 ; i < numero ;i++ ){// inicio del for
+                if(numero % i === 0){
+                    return false
+                }
+            }//fin del for
+            return true
+        }
+        
+
+    </script>
+</body>
+</html>
